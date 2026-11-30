@@ -16,8 +16,10 @@
     "@fontsource/lalezar": "^5.3.0",
     "@fontsource/readex-pro": "^5.3.0",
     "@fontsource/reem-kufi": "^5.3.0",
+    "@react-three/fiber": "9.8.1",
     "@supabase/supabase-js": "^2.118.0",
     "ai": "^7.0.142",
+    "gsap": "3.15.0",
     "katex": "^0.19.1",
     "lucide-react": "^1.57.0",
     "next": "16.4.2",
@@ -27,14 +29,16 @@
     "rehype-katex": "^7.0.1",
     "remark-gfm": "^4.0.1",
     "remark-math": "^6.0.0",
-    "server-only": "^0.0.1"
+    "server-only": "^0.0.1",
+    "three": "0.176.0"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "4.3.3",
     "@types/node": "26.6.5",
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",
+    "@types/three": "0.176.0",
     "tailwindcss": "4.3.3",
-    "typescript": "6.0.3"
+    "typescript": "5.9.3"
   }
 }
