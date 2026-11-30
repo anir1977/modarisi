@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
-import { HeroPhotoSlider } from "@/components/hero-photo-slider";
+import { Hero3D } from "@/components/hero-3d";
 import s from "./home.module.css";
 import { EXAMS, HISTORY, PHILO, STATS, TRACKS } from "@/lib/home-data";
 import { CYCLES } from "@/lib/levels";
@@ -35,7 +35,7 @@ export default function HomePage() {
                 </div>
               </div>
               <div className={s.slider}>
-                <HeroPhotoSlider />
+                <Hero3D />
               </div>
             </section>
           </div>
