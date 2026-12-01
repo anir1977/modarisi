@@ -1436,6 +1436,304 @@ export const NATIONAL_EXAMS: NationalExam[] = [
       },
     ],
   },
+  {
+    slug: "mathematiques-sciences-experimentales-2025-istidrakiya",
+    subject: "الرياضيات",
+    trackId: "sciences-experimentales",
+    trackAr: "مسلك العلوم الفيزيائية وعلوم الحياة والأرض",
+    year: 2025,
+    session: "الاستدراكية",
+    duration: "3 ساعات",
+    coef: 7,
+    contentDir: "ltr",
+    structure:
+      "يتكون الامتحان من أربعة تمارين ومسألة واحدة، المجموع 20 نقطة.",
+    tutorPrefix: "Aide-moi à résoudre cet exercice de mathématiques :",
+    caveat:
+      "Le titre du problème dans le sujet indique « 10 points », mais le barème des questions donne 8 points (total 20). La question 6) a) imprime (e^x + 2)² au dénominateur de f''(x) ; le calcul exact donne (e^x + 2)³ — cette coquille ne change pas le signe de f''(x).",
+    paperSources: [
+      { label: "الموضوع والتصحيح (Levelspace)", url: "https://levelspace.ma/files/2bac/mathematiques/national-2025-rattrapage-ste-corrige.pdf" },
+      { label: "الموضوع والتصحيح (MonstreMath)", url: "https://monstremath.com/Examen-Nationaux/Examen-National-Maths-Sciences-pc-et-svt/C/Corrige Examen National Maths Sciences et Technologies 2025 Rattrapage.pdf" },
+    ],
+    parts: [
+      {
+        kind: "question",
+        label: "التمرين الأول",
+        prompt:
+          "On considère la suite (uₙ) définie par : u₀ = 3/2 et uₙ₊₁ = (3uₙ + 2)/(2 + uₙ), pour tout entier naturel n.",
+        module: "المتتاليات العددية",
+        concept: "المتتاليات والتراجع",
+        points: "3 نقط",
+        items: [
+          "1) a) Vérifier que uₙ₊₁ = 3 - 4/(2 + uₙ), pour tout entier naturel n. (0.25)",
+          "1) b) Montrer par récurrence que 0 < uₙ < 2, pour tout entier naturel n. (0.5)",
+          "2) a) Montrer que uₙ₊₁ - uₙ = (1 + uₙ)(2 - uₙ)/(2 + uₙ), pour tout entier naturel n. (0.25)",
+          "2) b) Montrer que la suite (uₙ) est croissante et en déduire que (uₙ) est convergente. (0.5)",
+          "2) c) Montrer que 0 < 2 - uₙ₊₁ ≤ (2/7)(2 - uₙ), pour tout entier naturel n. (0.5)",
+          "2) d) Déduire que 0 < 2 - uₙ ≤ (1/2)(2/7)ⁿ, pour tout entier naturel n. (0.5)",
+          "2) e) Déterminer la limite de la suite (uₙ). (0.5)",
+        ],
+        correction: [
+          {
+            heading: "1) Réécriture de uₙ₊₁ et encadrement par récurrence",
+            points: [
+              "Pour tout n : 3 - 4/(2 + uₙ) = (3(2 + uₙ) - 4)/(2 + uₙ) = (3uₙ + 2)/(2 + uₙ) = uₙ₊₁.",
+              "Initialisation : 0 < u₀ = 3/2 < 2.",
+              "Hérédité : supposons 0 < uₙ < 2. Alors 2 < 2 + uₙ < 4, donc 1 < 4/(2 + uₙ) < 2, d'où 1 < 3 - 4/(2 + uₙ) < 2, soit 1 < uₙ₊₁ < 2 et en particulier 0 < uₙ₊₁ < 2.",
+              "Conclusion : pour tout n ∈ ℕ, 0 < uₙ < 2.",
+            ],
+          },
+          {
+            heading: "2) Monotonie et convergence",
+            points: [
+              "uₙ₊₁ - uₙ = (3uₙ + 2 - uₙ(2 + uₙ))/(2 + uₙ) = (-uₙ² + uₙ + 2)/(2 + uₙ) = (1 + uₙ)(2 - uₙ)/(2 + uₙ), car (1 + uₙ)(2 - uₙ) = 2 + uₙ - uₙ².",
+              "Comme 0 < uₙ < 2, on a 1 + uₙ > 0, 2 - uₙ > 0 et 2 + uₙ > 0, donc uₙ₊₁ - uₙ > 0 : la suite (uₙ) est croissante.",
+              "Croissante et majorée par 2, la suite (uₙ) est convergente.",
+            ],
+          },
+          {
+            heading: "3) Vitesse de convergence et limite",
+            points: [
+              "2 - uₙ₊₁ = 2 - (3uₙ + 2)/(2 + uₙ) = (4 + 2uₙ - 3uₙ - 2)/(2 + uₙ) = (2 - uₙ)/(2 + uₙ).",
+              "Comme uₙ < 2, on a 2 - uₙ₊₁ > 0. La suite étant croissante, uₙ ≥ u₀ = 3/2, donc 2 + uₙ ≥ 7/2 et 1/(2 + uₙ) ≤ 2/7. Comme 2 - uₙ > 0, on obtient 0 < 2 - uₙ₊₁ ≤ (2/7)(2 - uₙ).",
+              "Par récurrence : pour n = 0, 2 - u₀ = 1/2 = (1/2)(2/7)⁰. Si 0 < 2 - uₙ ≤ (1/2)(2/7)ⁿ, alors d'après 2) c) : 0 < 2 - uₙ₊₁ ≤ (2/7)(2 - uₙ) ≤ (1/2)(2/7)ⁿ⁺¹. Donc pour tout n : 0 < 2 - uₙ ≤ (1/2)(2/7)ⁿ.",
+              "Comme 0 < 2/7 < 1, lim (2/7)ⁿ = 0 ; par encadrement lim (2 - uₙ) = 0, donc lim uₙ = 2.",
+            ],
+          },
+        ],
+      },
+      {
+        kind: "question",
+        label: "التمرين الثاني",
+        prompt:
+          "Dans l'espace rapporté à un repère orthonormé direct (O, i→, j→, k→), on considère les points A(0, 3, 3), B(1, 2, 1), C(2, 3, 1) et le vecteur n→(1, -1, 1). Soit (P) le plan d'équation x - y + z - 6 = 0.",
+        module: "الهندسة الفضائية",
+        concept: "الكرة والمستوى والمسافة",
+        points: "3 نقط",
+        items: [
+          "1) a) Montrer que AB→ ∧ AC→ = 2n→ et déduire que les points A, B et C sont non alignés. (0.5)",
+          "1) b) Montrer que les plans (ABC) et (P) sont parallèles. (0.25)",
+          "2) Soit (S) la sphère telle que : le plan (ABC) est tangent à (S) en A et le plan (P) est tangent à (S) en un point H. a) Calculer la distance du point A au plan (P) et déduire que le rayon de la sphère (S) est √3. (0.5)",
+          "2) b) Donner une représentation paramétrique de la droite (Δ) passant par A et orthogonale au plan (P). (0.25)",
+          "2) c) Montrer que les coordonnées du point H sont (2, 1, 5). (0.5)",
+          "2) d) Montrer que x² + y² + z² - 2x - 4y - 8z + 18 = 0 est une équation cartésienne de la sphère (S). (0.5)",
+          "3) Déterminer les deux points d'intersection de la droite (BH) et la sphère (S). (0.5)",
+        ],
+        correction: [
+          {
+            heading: "1) Produit vectoriel et parallélisme des plans",
+            points: [
+              "AB→(1, -1, -2) et AC→(2, 0, -2). Le produit vectoriel vaut AB→ ∧ AC→ = ((-1)×(-2) - (-2)×0 ; (-2)×2 - 1×(-2) ; 1×0 - (-1)×2) = (2, -2, 2) = 2n→.",
+              "Ce vecteur est non nul, donc AB→ et AC→ ne sont pas colinéaires : A, B et C sont non alignés.",
+              "n→ est normal au plan (ABC) (il est colinéaire à AB→ ∧ AC→) et normal au plan (P) : les deux plans ont un vecteur normal commun, donc ils sont parallèles (strictement, car A ∉ (P) : 0 - 3 + 3 - 6 = -6 ≠ 0).",
+            ],
+          },
+          {
+            heading: "2) Rayon, droite (Δ) et point de contact H",
+            points: [
+              "d(A, (P)) = |0 - 3 + 3 - 6| / √(1 + 1 + 1) = 6/√3 = 2√3.",
+              "La sphère (S) est tangente aux deux plans parallèles (ABC) et (P), en A et en H : [AH] est un diamètre perpendiculaire aux deux plans, donc 2R = d(A, (P)) = 2√3, soit R = √3.",
+              "La droite (Δ) passe par A(0, 3, 3) et est dirigée par n→(1, -1, 1) : (Δ) : x = t ; y = 3 - t ; z = 3 + t (t ∈ ℝ).",
+              "H est le point de contact de (P) avec (S), donc H est le projeté orthogonal de A sur (P), c'est-à-dire H = (Δ) ∩ (P) : t - (3 - t) + (3 + t) - 6 = 0, soit 3t - 6 = 0 et t = 2. D'où H(2, 1, 5).",
+            ],
+          },
+          {
+            heading: "3) Équation cartésienne de la sphère",
+            points: [
+              "Le centre Ω de (S) est le milieu de [AH] : Ω(1, 2, 4), et R = √3.",
+              "(S) : (x - 1)² + (y - 2)² + (z - 4)² = 3. En développant : x² + y² + z² - 2x - 4y - 8z + 1 + 4 + 16 - 3 = 0, soit x² + y² + z² - 2x - 4y - 8z + 18 = 0.",
+            ],
+          },
+          {
+            heading: "4) Intersections de (BH) avec (S)",
+            points: [
+              "BH→(1, -1, 4) ; la droite (BH) a pour représentation paramétrique : x = 1 + s ; y = 2 - s ; z = 1 + 4s (s ∈ ℝ).",
+              "En remplaçant dans (x - 1)² + (y - 2)² + (z - 4)² = 3 : s² + s² + (4s - 3)² = 3, soit 18s² - 24s + 6 = 0, c'est-à-dire 3s² - 4s + 1 = 0. D'où s = 1 ou s = 1/3.",
+              "Les deux points d'intersection sont donc H(2, 1, 5) (pour s = 1) et E(4/3, 5/3, 7/3) (pour s = 1/3).",
+            ],
+          },
+        ],
+      },
+      {
+        kind: "question",
+        label: "التمرين الثالث",
+        prompt:
+          "Dans le plan complexe rapporté à un repère orthonormé direct (O, u→, v→), on considère les points A, B, C et D d'affixes respectives : a = (-√3 + i)/2, b = (1 - i√3)/2, c = 1 + a et d = c̄.",
+        module: "الأعداد العقدية",
+        concept: "الأعداد العقدية والتحويلات",
+        points: "3.5 نقط",
+        items: [
+          "1) Vérifier que |a| = 1 et que arg(a) ≡ 5π/6 [2π]. (0.5)",
+          "2) Vérifier que (c - d)/(c - a) = i et déduire que le triangle ACD est isocèle rectangle en C. (0.75)",
+          "3) a) Montrer que d - a = 1 - i et que b - d = ((√3 - 1)/2)(1 - i). (0.5)",
+          "3) b) Déduire que les points A, D et B sont alignés. (0.25)",
+          "4) Soit R la transformation du plan qui transforme chaque point M d'affixe z en M' d'affixe z' tel que z' = az. a) Vérifier que R est une rotation dont on déterminera le centre et l'angle. (0.5)",
+          "4) b) Vérifier que ad = c et déduire que R(D) = C. (0.5)",
+          "4) c) Montrer que arg(c) ≡ 5π/12 [2π]. (0.5)",
+        ],
+        correction: [
+          {
+            heading: "1) Module et argument de a",
+            points: [
+              "|a| = √(3/4 + 1/4) = 1 et a = -√3/2 + i/2 = cos(5π/6) + i sin(5π/6), donc arg(a) ≡ 5π/6 [2π].",
+            ],
+          },
+          {
+            heading: "2) Le triangle ACD est isocèle rectangle en C",
+            points: [
+              "c = 1 + a = (2 - √3)/2 + i/2 et d = c̄ = (2 - √3)/2 - i/2.",
+              "c - d = i et c - a = 1, donc (c - d)/(c - a) = i.",
+              "Ainsi |(c - d)/(c - a)| = 1, soit CD = CA, et (CA→, CD→) ≡ arg(i) ≡ π/2 [2π]. Le triangle ACD est donc isocèle rectangle en C.",
+            ],
+          },
+          {
+            heading: "3) Alignement des points A, D et B",
+            points: [
+              "d - a = (2 - √3)/2 - i/2 - (-√3/2 + i/2) = 1 - i.",
+              "b - d = (1 - i√3)/2 - ((2 - √3)/2 - i/2) = ((√3 - 1)/2)(1 - i).",
+              "Donc (b - d)/(a - d) = ((√3 - 1)/2)(1 - i) / (-(1 - i)) = -(√3 - 1)/2 ∈ ℝ. Les points A, D et B sont donc alignés.",
+            ],
+          },
+          {
+            heading: "4) La rotation R et l'argument de c",
+            points: [
+              "z' = az avec |a| = 1 et a = e^(i5π/6) : z' - 0 = e^(i5π/6)(z - 0). R est donc la rotation de centre O et d'angle 5π/6.",
+              "ad = a·c̄ = a(1 + ā) = a + a·ā = a + |a|² = a + 1 = c. Donc l'image de D par R a pour affixe ad = c, c'est-à-dire R(D) = C.",
+              "c = 1 + e^(i5π/6) = e^(i5π/12)(e^(-i5π/12) + e^(i5π/12)) = 2 cos(5π/12) e^(i5π/12). Comme 0 < 5π/12 < π/2, on a 2 cos(5π/12) > 0 : c'est la forme exponentielle de c, donc arg(c) ≡ 5π/12 [2π].",
+            ],
+          },
+        ],
+      },
+      {
+        kind: "question",
+        label: "التمرين الرابع",
+        prompt:
+          "Un sac contient 4 boules blanches et 3 boules noires (les boules sont indiscernables au toucher). Un jeu consiste à tirer successivement et sans remise deux boules du sac. Les règles du jeu sont : si les deux boules tirées sont blanches, on note +5 ; si les deux boules tirées sont noires, on note -5 ; si les deux boules tirées sont de couleurs différentes, on note 0. On considère les événements : G : « noter +5 » ; Z : « noter 0 » ; N1 : « La première boule tirée est noire » ; B2 : « La deuxième boule tirée est blanche ».",
+        module: "الاحتمالات",
+        concept: "الاحتمالات والمتغيرات العشوائية",
+        points: "2.5 نقط",
+        items: [
+          "1) a) Calculer p(G), la probabilité de l'événement G. (0.5)",
+          "1) b) Montrer que la probabilité de l'événement Z est p(Z) = 4/7. (0.5)",
+          "2) a) Calculer la probabilité p(N1 ∩ B2). (0.5)",
+          "2) b) Montrer que p(B2) = 4/7. (0.5)",
+          "2) c) Déduire la probabilité de « noter 0 » sachant que la deuxième boule tirée est blanche. (0.5)",
+        ],
+        correction: [
+          {
+            heading: "1) Probabilités de G et de Z",
+            points: [
+              "Tirage successif sans remise de 2 boules parmi 7 : card Ω = A(7,2) = 7 × 6 = 42.",
+              "G (deux blanches) : p(G) = A(4,2)/42 = 12/42 = 2/7.",
+              "Z (couleurs différentes) : (blanche puis noire) ou (noire puis blanche), donc p(Z) = (4×3 + 3×4)/42 = 24/42 = 4/7.",
+              "Contrôle : p(noter -5) = A(3,2)/42 = 6/42 = 1/7, et 2/7 + 4/7 + 1/7 = 1.",
+            ],
+          },
+          {
+            heading: "2) Probabilité conditionnelle",
+            points: [
+              "p(N1 ∩ B2) = (3 × 4)/42 = 12/42 = 2/7.",
+              "B2 = (B1 ∩ B2) ∪ (N1 ∩ B2) (réunion disjointe), donc p(B2) = (4×3)/42 + 2/7 = 12/42 + 12/42 = 4/7.",
+              "Sachant B2, on note 0 si et seulement si la première boule est noire : Z ∩ B2 = N1 ∩ B2. Donc p_{B2}(Z) = p(Z ∩ B2)/p(B2) = (2/7)/(4/7) = 1/2.",
+            ],
+          },
+        ],
+      },
+      {
+        kind: "question",
+        label: "المسألة",
+        prompt:
+          "On considère la fonction f définie sur ℝ par : f(x) = x - 1 + 4/(e^x + 2). Soit (Cf) la courbe représentative de f dans un repère orthonormé (O, i→, j→).",
+        module: "دراسة الدوال",
+        concept: "الدوال اللوغاريتمية والتكامل",
+        points: "8 نقط",
+        items: [
+          "1) Calculer f(0) et f(ln 2). (0.5)",
+          "2) a) Calculer lim (x→+∞) f(x) et lim (x→-∞) f(x). (0.5)",
+          "2) b) Vérifier que lim (x→+∞) (f(x) - (x - 1)) = 0 puis interpréter géométriquement ce résultat. (0.5)",
+          "3) a) Vérifier que pour tout x ∈ ℝ, f(x) = x + 1 - 2e^x/(e^x + 2). (0.25)",
+          "3) b) Calculer lim (x→-∞) e^x/(e^x + 2) puis déduire que la droite d'équation y = x + 1 est une asymptote oblique à la courbe (Cf) au voisinage de -∞. (0.5)",
+          "3) c) Montrer que pour tout x ∈ ℝ, -1 < f(x) - x < 1. (0.5)",
+          "4) a) Montrer que pour tout x ∈ ℝ : f'(x) = (e^{2x} + 4)/(e^x + 2)². (0.5)",
+          "4) b) Déduire que la fonction f est strictement croissante sur ℝ. (0.25)",
+          "5) a) Montrer que pour tout m ∈ ℝ, l'équation f(x) = m admet une solution unique dans ℝ. (0.5)",
+          "5) b) Soit α l'unique solution de l'équation f(x) = 0. Vérifier que -1 < α < 0 et montrer que e^α = 2(1 + α)/(1 - α). (0.5)",
+          "6) a) Montrer que pour tout x ∈ ℝ : f''(x) = 4e^x(e^x - 2)/(e^x + 2)³ (l'énoncé tel qu'imprimé dans le sujet indique (e^x + 2)² au dénominateur — coquille du sujet, voir la correction). (0.5)",
+          "6) b) Étudier le signe de e^x - 2 sur ℝ. (0.25)",
+          "6) c) Déduire que la courbe (Cf) admet un point d'inflexion que l'on déterminera. (0.5)",
+          "6) d) Montrer que y = x + (ln 2)/2 est l'équation de la tangente à (Cf) au point d'abscisse ln 2. (0.5)",
+          "7) Construire la courbe (Cf) dans le repère (O, i→, j→). (0.75)",
+          "8) a) Montrer que ∫₀^{ln 2} dx/(e^x + 2) = (1/2) ln(3/2). (0.5)",
+          "8) b) Calculer, en unité d'aire, l'aire de la partie du plan délimitée par la courbe (Cf), la droite d'équation y = x - 1, l'axe des ordonnées et la droite d'équation x = ln 2. (0.5)",
+        ],
+        correction: [
+          {
+            heading: "1) Valeurs de f(0) et f(ln 2)",
+            points: [
+              "f(0) = 0 - 1 + 4/(1 + 2) = 1/3.",
+              "f(ln 2) = ln 2 - 1 + 4/(2 + 2) = ln 2 - 1 + 1 = ln 2.",
+            ],
+          },
+          {
+            heading: "2) Limites et asymptote en +∞",
+            points: [
+              "En +∞ : e^x → +∞, donc 4/(e^x + 2) → 0 et lim (x→+∞) f(x) = +∞.",
+              "En -∞ : e^x → 0, donc 4/(e^x + 2) → 2 et x - 1 → -∞, donc lim (x→-∞) f(x) = -∞.",
+              "f(x) - (x - 1) = 4/(e^x + 2) → 0 quand x → +∞ : la droite d'équation y = x - 1 est une asymptote oblique à (Cf) au voisinage de +∞.",
+            ],
+          },
+          {
+            heading: "3) Autre écriture et asymptote en -∞",
+            points: [
+              "x + 1 - 2e^x/(e^x + 2) = x - 1 + 2 - 2e^x/(e^x + 2) = x - 1 + (2e^x + 4 - 2e^x)/(e^x + 2) = x - 1 + 4/(e^x + 2) = f(x).",
+              "lim (x→-∞) e^x/(e^x + 2) = 0/(0 + 2) = 0, donc lim (x→-∞) (f(x) - (x + 1)) = lim (x→-∞) (-2e^x/(e^x + 2)) = 0 : la droite y = x + 1 est une asymptote oblique à (Cf) au voisinage de -∞.",
+              "f(x) - x = -1 + 4/(e^x + 2). Comme e^x + 2 > 2, on a 0 < 4/(e^x + 2) < 2, donc -1 < f(x) - x < 1.",
+            ],
+          },
+          {
+            heading: "4) Dérivée et monotonie",
+            points: [
+              "f'(x) = 1 + 4 × (-e^x)/(e^x + 2)² = ((e^x + 2)² - 4e^x)/(e^x + 2)² = (e^{2x} + 4e^x + 4 - 4e^x)/(e^x + 2)² = (e^{2x} + 4)/(e^x + 2)².",
+              "Pour tout x, e^{2x} + 4 > 0 et (e^x + 2)² > 0, donc f'(x) > 0 : f est strictement croissante sur ℝ.",
+            ],
+          },
+          {
+            heading: "5) Bijection et solution de f(x) = 0",
+            points: [
+              "f est continue et strictement croissante sur ℝ, avec lim (x→-∞) f = -∞ et lim (x→+∞) f = +∞ : f est une bijection de ℝ sur f(ℝ) = ℝ. Donc pour tout m ∈ ℝ, l'équation f(x) = m admet une solution unique.",
+              "f(-1) = -2 + 4/(e^{-1} + 2) ≈ -0,31 < 0 (car e^{-1} + 2 > 2 donne 4/(e^{-1} + 2) < 2) et f(0) = 1/3 > 0. f étant continue et strictement croissante, f(-1) < f(α) = 0 < f(0) donne -1 < α < 0.",
+              "f(α) = 0 ⟺ 4/(e^α + 2) = 1 - α ⟺ e^α + 2 = 4/(1 - α) (car 1 - α ≠ 0) ⟺ e^α = 4/(1 - α) - 2 = 2(1 + α)/(1 - α).",
+            ],
+          },
+          {
+            heading: "6) Dérivée seconde, point d'inflexion et tangente",
+            points: [
+              "Remarque : le sujet imprime le dénominateur (e^x + 2)² ; le calcul exact donne (e^x + 2)³. Cette coquille ne change pas le signe de f''(x), qui est celui de e^x - 2, ni la suite de l'exercice.",
+              "f'(x) = 1 - 4e^x/(e^x + 2)². Or (e^x/(e^x + 2)²)' = e^x(2 - e^x)/(e^x + 2)³. Donc f''(x) = -4e^x(2 - e^x)/(e^x + 2)³ = 4e^x(e^x - 2)/(e^x + 2)³.",
+              "e^x - 2 > 0 ⟺ e^x > 2 ⟺ x > ln 2 ; e^x - 2 = 0 ⟺ x = ln 2 ; e^x - 2 < 0 ⟺ x < ln 2.",
+              "4e^x > 0 et (e^x + 2)³ > 0, donc f''(x) a le signe de e^x - 2 : f'' s'annule en ln 2 en changeant de signe. (Cf) admet donc le point d'inflexion I(ln 2 ; ln 2) (car f(ln 2) = ln 2).",
+              "f'(ln 2) = (4 + 4)/(2 + 2)² = 8/16 = 1/2. La tangente en ln 2 est : y = f'(ln 2)(x - ln 2) + f(ln 2) = (1/2)(x - ln 2) + ln 2 = x/2 + (ln 2)/2.",
+            ],
+          },
+          {
+            heading: "7) Construction de la courbe",
+            points: [
+              "Éléments à placer : les asymptotes y = x - 1 en +∞ et y = x + 1 en -∞ ; la courbe (Cf) est entre ces deux droites (question 3c) ; f(0) = 1/3 ; le point d'inflexion I(ln 2 ; ln 2) ≈ (0,69 ; 0,69) avec sa tangente T ; la courbe coupe l'axe des abscisses en α ≈ -0,55.",
+            ],
+          },
+          {
+            heading: "8) Intégrale et aire",
+            points: [
+              "1/(e^x + 2) = (1/2) × ((e^x + 2) - e^x)/(e^x + 2) = (1/2)(1 - e^x/(e^x + 2)).",
+              "Donc ∫₀^{ln 2} dx/(e^x + 2) = (1/2)[x - ln(e^x + 2)]₀^{ln 2} = (1/2)(ln 2 - ln 4 + ln 3) = (1/2) ln(3/2).",
+              "Sur [0, ln 2], f(x) - (x - 1) = 4/(e^x + 2) > 0 : (Cf) est au-dessus de la droite y = x - 1.",
+              "L'aire vaut A = ∫₀^{ln 2} (f(x) - (x - 1)) dx = 4∫₀^{ln 2} dx/(e^x + 2) = 4 × (1/2) ln(3/2) = 2 ln(3/2) u.a. ≈ 0,81 u.a.",
+            ],
+          },
+        ],
+      },
+    ],
+  },
 ];
 
 export const examBySlug = (slug: string) => NATIONAL_EXAMS.find((e) => e.slug === slug);
