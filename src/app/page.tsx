@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
-import { Hero3D } from "@/components/hero-3d";
+import { HeroAurora } from "@/components/hero-aurora";
+import { SpotlightCard } from "@/components/velora/spotlight-card";
 import s from "./home.module.css";
 import { EXAMS, HISTORY, PHILO, STATS, TRACKS } from "@/lib/home-data";
 import { CYCLES } from "@/lib/levels";
@@ -23,23 +24,7 @@ export default function HomePage() {
     <div className="flex-1 flex flex-col min-h-screen">
       <Navbar />
       <div className={s.page} dir="rtl">
-        <div className={s.top}>
-          <div className={s.wrap}>
-            <section className={s.hero}>
-              <div className={s.heroText}>
-                <h1 className={`${s.h1} ${s.lalezar}`}>الباك<br />بلا خوف</h1>
-                <p className={s.lead}>ملخصات الدروس، امتحانات وطنية حقيقية بتصحيح مفصل، وحاسبة معدل لكل شعبة. مجاناً وبدون تسجيل.</p>
-                <div className={s.ctas}>
-                  <Link href="/examens" className={s.btn}>تصفح الامتحانات المصححة</Link>
-                  <Link href="/calculateur" className={s.btnW}>احسب معدلك</Link>
-                </div>
-              </div>
-              <div className={s.slider}>
-                <Hero3D />
-              </div>
-            </section>
-          </div>
-        </div>
+        <HeroAurora />
 
         <div className={s.bar}>
           <div className={`${s.wrap} ${s.barIn}`}>
@@ -58,7 +43,7 @@ export default function HomePage() {
             </div>
             <div className="grid lg:grid-cols-3 gap-4">
               {CYCLES.map((cycle) => (
-                <div key={cycle.id} className="p-5 rounded-2xl border-2 border-[#121322] bg-white">
+                <SpotlightCard key={cycle.id} className="p-5">
                   <h3 className="text-xl font-bold text-[#121322]">{cycle.name}</h3>
                   <div className="flex flex-wrap gap-2 mt-4">
                     {cycle.levels.map((level) =>
@@ -73,15 +58,17 @@ export default function HomePage() {
                       )
                     )}
                   </div>
-                </div>
+                </SpotlightCard>
               ))}
             </div>
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-4">
               {TOOLS.map((tool) => (
-                <Link key={tool.href} href={tool.href} className="p-4 rounded-2xl bg-[#f2b233]/25 hover:bg-[#f2b233]/50 transition-colors">
-                  <span className="block font-bold text-[#121322]">{tool.name}</span>
-                  <span className="block text-sm text-[#4a4c63] mt-1">{tool.about}</span>
-                </Link>
+                <SpotlightCard key={tool.href} className="p-0">
+                  <Link href={tool.href} className="block h-full p-4">
+                    <span className="block font-bold text-[#121322]">{tool.name}</span>
+                    <span className="block text-sm text-[#4a4c63] mt-1">{tool.about}</span>
+                  </Link>
+                </SpotlightCard>
               ))}
             </div>
           </section>
