@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
+import { AuroraHeroShell } from "@/components/aurora-hero-shell";
 import { InteractiveTutor } from "@/components/interactive-tutor";
 import { SnapSolve } from "@/components/snap-solve";
 import { TRACKS } from "@/lib/curriculum";
@@ -19,7 +20,7 @@ export default function TuteurPage() {
 
       <main className="flex-1">
         {/* Hero Section */}
-        <section className="bg-[#2b2fb3] text-white py-12 lg:py-16 relative overflow-hidden">
+        <AuroraHeroShell>
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-6">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-950 border border-emerald-500/40 text-emerald-300 text-xs font-black">
               <Sparkles size={16} />
@@ -66,7 +67,7 @@ export default function TuteurPage() {
               </div>
             </div>
           </div>
-        </section>
+        </AuroraHeroShell>
 
         {/* Track Customizer Strip */}
         <section className="bg-slate-100 border-b border-slate-200 py-4">

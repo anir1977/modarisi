@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
+import { AuroraHeroShell } from "@/components/aurora-hero-shell";
 import { MinistryResources } from "@/components/ministry-resources";
 import { BookOpen, ShieldCheck, FileCheck, Award, ArrowLeft, Download } from "lucide-react";
 import Link from "next/link";
@@ -18,8 +19,7 @@ export default function Maraji3Page() {
       
       <main className="flex-1">
         {/* Page Hero Header */}
-        <section className="bg-[#2b2fb3] text-white py-16 lg:py-20 relative overflow-hidden">
-          <div className="absolute inset-0 bg-[radial-gradient(#f2b233_1px,transparent_1px)] [background-size:24px_24px] opacity-15 pointer-events-none" />
+        <AuroraHeroShell>
 
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-6">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-950 border border-emerald-500/40 text-emerald-300 text-xs font-black">
@@ -53,7 +53,7 @@ export default function Maraji3Page() {
               </span>
             </div>
           </div>
-        </section>
+        </AuroraHeroShell>
 
         {/* Detailed Ministry Resources Component */}
         <MinistryResources />

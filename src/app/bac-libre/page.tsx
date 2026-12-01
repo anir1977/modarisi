@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowLeft, Calculator, FileText, MessageCircleQuestion, TriangleAlert } from "lucide-react";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
+import { AuroraHeroShell } from "@/components/aurora-hero-shell";
 import { LSH_REGIONAL, LSH_TRACKS } from "@/lib/tracks-lsh";
 import { OG_IMAGES } from "@/lib/seo";
 
@@ -38,8 +39,8 @@ export default function BacLibreHub() {
     <div className="flex-1 flex flex-col min-h-screen">
       <Navbar />
       <main className="flex-1 bg-white">
-        <div className="bg-[#2b2fb3] text-white">
-          <div className="max-w-[1240px] mx-auto px-5 py-14 text-right space-y-4">
+        <AuroraHeroShell>
+          <div className="max-w-[1240px] mx-auto px-5 py-14 text-right space-y-4 relative z-10">
             <h1 className="font-display text-5xl sm:text-6xl leading-tight">الباك الحر</h1>
             <p className="text-lg text-white/85 max-w-2xl">
               كل ما يحتاجه المترشح الحر في شعبة الآداب والعلوم الإنسانية: المواد، المعاملات، الدروس، الامتحانات وخطة مراجعة.
@@ -53,7 +54,7 @@ export default function BacLibreHub() {
               </Link>
             </div>
           </div>
-        </div>
+        </AuroraHeroShell>
 
         <div className="max-w-[1240px] mx-auto px-5 py-12 space-y-14 text-right">
           <aside className="flex gap-3 p-5 rounded-2xl bg-[#f2b233]/20 text-[#121322]">

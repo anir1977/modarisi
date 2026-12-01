@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
+import { AuroraHeroShell } from "@/components/aurora-hero-shell";
+import { SpotlightCard } from "@/components/velora/spotlight-card";
 import { ExamBank } from "@/components/exam-bank";
 import { Award, CheckCircle2, ShieldCheck, Download, Search, FileText } from "lucide-react";
 import Link from "next/link";
@@ -21,8 +23,7 @@ export default function ExamensPage() {
 
       <main className="flex-1">
         {/* Hero Header */}
-        <section className="bg-[#2b2fb3] text-white py-16 lg:py-20 relative overflow-hidden">
-          <div className="absolute inset-0 bg-[radial-gradient(#3b82f6_1px,transparent_1px)] [background-size:24px_24px] opacity-15 pointer-events-none" />
+        <AuroraHeroShell>
 
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-6">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-950 border border-blue-500/40 text-blue-300 text-xs font-black">
@@ -56,7 +57,7 @@ export default function ExamensPage() {
               </span>
             </div>
           </div>
-        </section>
+        </AuroraHeroShell>
 
         {/* Real national exams */}
         <section className="py-14 bg-white">
@@ -78,17 +79,18 @@ export default function ExamensPage() {
                   {NATIONAL_EXAMS.filter((e) => e.subject === subject)
                     .sort((x, y) => y.year - x.year)
                     .map((e) => (
-                      <Link
-                        key={e.slug}
-                        href={`/examens/${e.slug}`}
-                        className="p-5 rounded-2xl border-2 border-[#121322] bg-white hover:bg-[#f2b233]/25 transition-colors space-y-1"
-                      >
-                        <div className="text-2xl font-black text-[#2b2fb3]">{e.year}</div>
-                        <div className="text-sm font-bold text-slate-700">
-                          {e.trackAr} · الدورة {e.session}
-                        </div>
-                        <div className="text-sm text-slate-600 line-clamp-2">{e.parts[0].prompt}</div>
-                      </Link>
+                      <SpotlightCard key={e.slug} className="p-0">
+                        <Link
+                          href={`/examens/${e.slug}`}
+                          className="block h-full p-5 space-y-1"
+                        >
+                          <div className="text-2xl font-black text-[#2b2fb3]">{e.year}</div>
+                          <div className="text-sm font-bold text-slate-700">
+                            {e.trackAr} · الدورة {e.session}
+                          </div>
+                          <div className="text-sm text-slate-600 line-clamp-2">{e.parts[0].prompt}</div>
+                        </Link>
+                      </SpotlightCard>
                     ))}
                 </div>
               </div>

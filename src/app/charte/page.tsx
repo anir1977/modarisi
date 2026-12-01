@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
+import { AuroraHeroShell } from "@/components/aurora-hero-shell";
 import { PedagogicalCharter } from "@/components/pedagogical-charter";
 import { ShieldCheck, Compass, CheckCircle2, Award, BookOpen, GraduationCap, ArrowLeft } from "lucide-react";
 import Link from "next/link";
@@ -37,7 +38,7 @@ export default function ChartePage() {
 
       <main className="flex-1">
         {/* Hero Header */}
-        <section className="bg-[#2b2fb3] text-white py-16 lg:py-20 relative overflow-hidden">
+        <AuroraHeroShell>
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-6">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-950 border border-emerald-500/40 text-emerald-300 text-xs font-black">
               <ShieldCheck size={16} />
@@ -55,7 +56,7 @@ export default function ChartePage() {
               تلتزم منصة «مدرسي» بتقديم مصاحبة تربوية ذات جودة علمية فائقة تنسجم مع أهداف الرؤية الاستراتيجية لإصلاح منظومة التربية والتكوين بالمملكة المغربية، والقانون الإطار 51-17.
             </p>
           </div>
-        </section>
+        </AuroraHeroShell>
 
         {/* Core Pedagogical Charter Component */}
         <PedagogicalCharter />

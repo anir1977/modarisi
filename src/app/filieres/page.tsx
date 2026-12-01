@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
+import { AuroraHeroShell } from "@/components/aurora-hero-shell";
 import { TRACKS } from "@/lib/curriculum";
 import { BookOpen, Award, GraduationCap, ArrowLeft, CheckCircle2, Compass, School } from "lucide-react";
 import Link from "next/link";
@@ -61,7 +62,7 @@ export default function FilieresPage() {
 
       <main className="flex-1">
         {/* Hero Header */}
-        <section className="bg-[#2b2fb3] text-white py-16 lg:py-20 relative overflow-hidden">
+        <AuroraHeroShell>
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-6">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-950 border border-emerald-500/40 text-emerald-300 text-xs font-black">
               <Compass size={16} />
@@ -79,7 +80,7 @@ export default function FilieresPage() {
               تعرف على خصوصيات كل مسلك دراسي، أوزان المواد المقررة في الامتحان الإشهادي، والمعاهد والمدارس العليا والجامعات التي تفتح أبوابها بعد الحصول على شهادة الباكالوريا بميزة مشرفة.
             </p>
           </div>
-        </section>
+        </AuroraHeroShell>
 
         {/* Tracks Detailed Catalog */}
         <section className="py-16 lg:py-24 bg-slate-50">

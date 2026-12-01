@@ -3,6 +3,8 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
+import { AuroraHeroShell } from "@/components/aurora-hero-shell";
+import { SpotlightCard } from "@/components/velora/spotlight-card";
 
 export const metadata: Metadata = {
   title: "دروس الثانية باكالوريا: ملخصات منظمة حسب المادة | مدرسي",
@@ -26,27 +28,28 @@ export default function LessonsHub() {
     <div className="flex-1 flex flex-col min-h-screen">
       <Navbar />
       <main className="flex-1 bg-white">
-        <div className="bg-[#2b2fb3] text-white">
-          <div className="max-w-[1240px] mx-auto px-5 py-14 text-right space-y-3">
+        <AuroraHeroShell>
+          <div className="max-w-[1240px] mx-auto px-5 py-14 text-right space-y-3 relative z-10">
             <h1 className="font-display text-5xl sm:text-6xl leading-tight">دروس الثانية باكالوريا</h1>
             <p className="text-lg text-white/85 max-w-2xl">
               ملخصات أصلية ومنظمة، كل درس مرتبط بمواضيع الامتحان الوطني المصححة. نضيف المواد تدريجياً.
             </p>
           </div>
-        </div>
+        </AuroraHeroShell>
         <div className="max-w-[1240px] mx-auto px-5 py-12 text-right">
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {SUBJECTS.map((s) => (
-              <Link
-                key={s.name}
-                href={s.href}
-                className="group flex flex-col gap-2 p-6 rounded-2xl border-2 border-[#121322] bg-white hover:bg-[#f2b233]/25 transition-colors"
-              >
-                <span className="self-start px-3 py-1 rounded-full bg-[#2b2fb3]/10 text-[#2b2fb3] text-xs font-bold">{s.status}</span>
-                <span className="text-2xl font-bold text-[#121322]">{s.name}</span>
-                <span className="text-sm text-[#4a4c63] leading-relaxed">{s.about}</span>
-                <ArrowLeft size={20} className="mt-auto pt-1 text-[#2b2fb3] transition-transform group-hover:-translate-x-1" aria-hidden="true" />
-              </Link>
+              <SpotlightCard key={s.name} className="p-0">
+                <Link
+                  href={s.href}
+                  className="group flex h-full flex-col gap-2 p-6"
+                >
+                  <span className="self-start px-3 py-1 rounded-full bg-[#2b2fb3]/10 text-[#2b2fb3] text-xs font-bold">{s.status}</span>
+                  <span className="text-2xl font-bold text-[#121322]">{s.name}</span>
+                  <span className="text-sm text-[#4a4c63] leading-relaxed">{s.about}</span>
+                  <ArrowLeft size={20} className="mt-auto pt-1 text-[#2b2fb3] transition-transform group-hover:-translate-x-1" aria-hidden="true" />
+                </Link>
+              </SpotlightCard>
             ))}
           </div>
         </div>

@@ -3,6 +3,8 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
+import { AuroraHeroShell } from "@/components/aurora-hero-shell";
+import { SpotlightCard } from "@/components/velora/spotlight-card";
 import { CYCLES } from "@/lib/levels";
 
 export const metadata: Metadata = {
@@ -16,14 +18,14 @@ export default function LevelsHub() {
     <div className="flex-1 flex flex-col min-h-screen">
       <Navbar />
       <main className="flex-1 bg-white">
-        <div className="bg-[#2b2fb3] text-white">
-          <div className="max-w-[1240px] mx-auto px-5 py-14 text-right space-y-3">
+        <AuroraHeroShell>
+          <div className="max-w-[1240px] mx-auto px-5 py-14 text-right space-y-3 relative z-10">
             <h1 className="font-display text-5xl sm:text-6xl leading-tight">اختر مستواك</h1>
             <p className="text-lg text-white/85 max-w-2xl">
               مقرر مغربي منظم حسب المستوى. نضيف المستويات تدريجياً بعد مراجعة دروسها.
             </p>
           </div>
-        </div>
+        </AuroraHeroShell>
 
         <div className="max-w-[1240px] mx-auto px-5 py-12 space-y-12 text-right">
           {CYCLES.map((cycle) => (
@@ -35,17 +37,18 @@ export default function LevelsHub() {
               <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 {cycle.levels.map((level) =>
                   level.href ? (
-                    <Link
-                      key={level.id}
-                      href={level.href}
-                      className="group flex items-center justify-between gap-3 p-6 rounded-2xl border-2 border-[#121322] bg-white hover:bg-[#f2b233]/25 transition-colors"
-                    >
-                      <span>
-                        <span className="block text-xl font-bold text-[#121322]">{level.name}</span>
-                        <span className="block text-sm text-[#4a4c63] mt-1">{level.note}</span>
-                      </span>
-                      <ArrowLeft size={22} className="shrink-0 text-[#2b2fb3] transition-transform group-hover:-translate-x-1" aria-hidden="true" />
-                    </Link>
+                    <SpotlightCard key={level.id} className="p-0">
+                      <Link
+                        href={level.href}
+                        className="group flex h-full items-center justify-between gap-3 p-6"
+                      >
+                        <span>
+                          <span className="block text-xl font-bold text-[#121322]">{level.name}</span>
+                          <span className="block text-sm text-[#4a4c63] mt-1">{level.note}</span>
+                        </span>
+                        <ArrowLeft size={22} className="shrink-0 text-[#2b2fb3] transition-transform group-hover:-translate-x-1" aria-hidden="true" />
+                      </Link>
+                    </SpotlightCard>
                   ) : (
                     <div key={level.id} className="p-6 rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50">
                       <span className="block text-xl font-bold text-slate-600">{level.name}</span>
