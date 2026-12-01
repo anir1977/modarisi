@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, X } from "lucide-react";
+import { FloatingNavbar } from "@/components/velora/floating-navbar";
 
 type Item = { label: string; href: string; children?: { label: string; href: string; desc?: string }[] };
 
@@ -77,11 +78,13 @@ export function Navbar() {
   const active = (href: string) => (href === "/" ? pathname === "/" : pathname?.startsWith(href));
 
   return (
-    <header className="mj-nav sticky top-0 z-50 bg-[#2b2fb3] text-white">
-      <div className="max-w-[1240px] mx-auto px-5 h-[68px] flex items-center justify-between gap-4">
+    <>
+      {/* Spacer: the navbar floats above the page, so reserve its height in the flow. */}
+      <div aria-hidden className="h-[76px] shrink-0" />
+      <FloatingNavbar className="mj-nav max-w-[1240px] bg-background/85 text-foreground">
         <Link href="/" className="flex items-center gap-2.5 shrink-0" aria-label="مدرسي - الصفحة الرئيسية">
           <StarMark />
-          <span className="font-display text-[32px] leading-none">مدرسي</span>
+          <span className="font-display text-[30px] leading-none text-[#121322]">مدرسي</span>
         </Link>
 
         <nav aria-label="القائمة الرئيسية" className="hidden lg:flex items-center gap-1">
@@ -95,7 +98,7 @@ export function Navbar() {
               <Link
                 href={item.href}
                 className={`flex items-center gap-1 px-3.5 py-2 rounded-full font-medium transition-colors ${
-                  active(item.href) ? "bg-white/15" : "hover:bg-white/10"
+                  active(item.href) ? "bg-primary/10 text-primary" : "hover:bg-muted"
                 }`}
               >
                 {item.label}
@@ -103,11 +106,11 @@ export function Navbar() {
               </Link>
               {item.children && drop === item.href && (
                 <div className="absolute right-0 top-full pt-2">
-                  <div className="w-72 bg-white text-[#121322] rounded-2xl shadow-2xl p-2 border-2 border-[#121322]">
+                  <div className="w-72 bg-popover text-foreground rounded-2xl shadow-2xl p-2 border">
                     {item.children.map((c) => (
                       <Link key={c.href + c.label} href={c.href} className="block px-4 py-2.5 rounded-xl hover:bg-[#f2b233]/25">
                         <span className="font-bold block">{c.label}</span>
-                        {c.desc && <span className="text-sm text-[#4a4c63]">{c.desc}</span>}
+                        {c.desc && <span className="text-sm text-muted-foreground">{c.desc}</span>}
                       </Link>
                     ))}
                   </div>
@@ -120,13 +123,13 @@ export function Navbar() {
         <div className="flex items-center gap-2">
           <Link
             href="/tuteur"
-            className="hidden sm:inline-flex items-center px-5 py-2.5 rounded-full bg-[#f2b233] text-[#121322] font-bold hover:-translate-y-0.5 transition-transform"
+            className="hidden sm:inline-flex items-center px-5 py-2.5 rounded-full bg-[#f2b233] text-[#121322] font-bold hover:-translate-y-0.5 transition-transform shadow-sm"
           >
             اسأل الأستاذ
           </Link>
           <button
             type="button"
-            className="lg:hidden p-2 rounded-full hover:bg-white/10"
+            className="lg:hidden p-2 rounded-full hover:bg-muted"
             aria-label={open ? "إغلاق القائمة" : "فتح القائمة"}
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
@@ -134,31 +137,31 @@ export function Navbar() {
             {open ? <X size={26} /> : <Menu size={26} />}
           </button>
         </div>
-      </div>
 
-      {open && (
-        <nav aria-label="القائمة" className="lg:hidden border-t border-white/15 bg-[#2b2fb3] max-h-[calc(100vh-68px)] overflow-y-auto">
-          <div className="max-w-[1240px] mx-auto px-5 py-4 space-y-4">
-            {NAV.map((item) => (
-              <div key={item.href}>
-                <Link href={item.href} className="font-display text-2xl block">{item.label}</Link>
-                {item.children && (
-                  <div className="flex flex-wrap gap-2 mt-2">
-                    {item.children.map((c) => (
-                      <Link key={c.href + c.label} href={c.href} className="px-3.5 py-1.5 rounded-full bg-white/12 text-sm font-medium" style={{ background: "rgba(255,255,255,0.12)" }}>
-                        {c.label}
-                      </Link>
-                    ))}
-                  </div>
-                )}
-              </div>
-            ))}
-            <Link href="/tuteur" className="inline-flex px-5 py-3 rounded-full bg-[#f2b233] text-[#121322] font-bold">
-              اسأل الأستاذ الافتراضي
-            </Link>
-          </div>
-        </nav>
-      )}
-    </header>
+        {open && (
+          <nav aria-label="القائمة" className="absolute inset-x-0 top-[calc(100%+10px)] lg:hidden rounded-3xl border bg-popover text-foreground shadow-2xl max-h-[calc(100vh-120px)] overflow-y-auto">
+            <div className="px-5 py-4 space-y-4">
+              {NAV.map((item) => (
+                <div key={item.href}>
+                  <Link href={item.href} className="font-display text-2xl block">{item.label}</Link>
+                  {item.children && (
+                    <div className="flex flex-wrap gap-2 mt-2">
+                      {item.children.map((c) => (
+                        <Link key={c.href + c.label} href={c.href} className="px-3.5 py-1.5 rounded-full bg-muted text-sm font-medium">
+                          {c.label}
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ))}
+              <Link href="/tuteur" className="inline-flex px-5 py-3 rounded-full bg-[#f2b233] text-[#121322] font-bold">
+                اسأل الأستاذ الافتراضي
+              </Link>
+            </div>
+          </nav>
+        )}
+      </FloatingNavbar>
+    </>
   );
 }

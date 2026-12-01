@@ -35,8 +35,8 @@ const COLS = [
 
 export function Footer() {
   return (
-    <footer className="mt-auto bg-[#2b2fb3] text-[#e3e4ff]">
-      <div className="h-3 bg-[#f2b233]" />
+    <footer className="mt-auto bg-[#121322] text-slate-300">
+      <div className="h-1 bg-[#f2b233]" />
       <div className="max-w-[1240px] mx-auto px-5 py-14 grid gap-10 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
           <Link href="/" className="flex items-center gap-2.5 text-white">
@@ -60,7 +60,7 @@ export function Footer() {
           </div>
         ))}
       </div>
-      <div className="border-t border-white/15">
+      <div className="border-t border-white/10">
         <div className="max-w-[1240px] mx-auto px-5 py-5 flex flex-wrap justify-between gap-4 text-sm">
           <span>© {new Date().getFullYear()} modarisi.ma</span>
           <nav className="flex flex-wrap gap-5" aria-label="روابط قانونية">
@@ -70,6 +70,9 @@ export function Footer() {
             <Link href="/terms" className="hover:text-[#f2b233]">شروط الاستخدام</Link>
           </nav>
         </div>
+      </div>
+      <div aria-hidden className="overflow-hidden">
+        <div className="font-display text-center text-[18vw] leading-[0.75] text-white/[0.05] select-none -mb-[3vw]">مدرسي</div>
       </div>
     </footer>
   );
