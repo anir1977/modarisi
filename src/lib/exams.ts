@@ -32,7 +32,7 @@ export type ExamPart = {
 export type NationalExam = {
   slug: string;
   subject: string;
-  trackId: "sciences-humaines" | "lettres";
+  trackId: "sciences-humaines" | "lettres" | "sciences-experimentales";
   trackAr: string;
   year: number;
   session: "العادية" | "الاستدراكية";
@@ -1192,6 +1192,244 @@ export const NATIONAL_EXAMS: NationalExam[] = [
             heading: "4. قيمة المؤلف النقدي",
             points: [
               "يقدم الكتاب قراءة شاملة لتطور الشعر الحديث، ويفسر التجديد في الشكل (ومنه القافية) بعوامل فنية وواقعية، فهو مرجع لفهم انتقال الشعر العربي من التقليد إلى الحداثة.",
+            ],
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "mathematiques-sciences-experimentales-2025-normale",
+    subject: "الرياضيات",
+    trackId: "sciences-experimentales",
+    trackAr: "مسلك العلوم الفيزيائية وعلوم الحياة والأرض",
+    year: 2025,
+    session: "العادية",
+    duration: "3 ساعات",
+    coef: 7,
+    contentDir: "ltr",
+    structure:
+      "يتكون الامتحان من ثلاثة تمارين ومسألة واحدة، المجموع 20 نقطة.",
+    tutorPrefix: "Aide-moi à résoudre cet exercice de mathématiques :",
+    paperSources: [
+      { label: "الموضوع والتصحيح (Ouzrour)", url: "https://ouzrour.com/national/2025" },
+    ],
+    parts: [
+      {
+        kind: "question",
+        label: "التمرين الأول",
+        prompt:
+          "Dans l'espace rapporté à un repère orthonormé direct (O, i→, j→, k→), on considère les points A(0, 0, 2), B(2, 0, 0) et la sphère (S) de centre O et de rayon R = 2.",
+        module: "الهندسة الفضائية",
+        concept: "الكرة والمستوى والمسافة",
+        points: "3 نقط",
+        items: [
+          "1) a) Déterminer l'équation cartésienne de la sphère (S). (0.25)",
+          "1) b) Vérifier que les points A et B appartiennent à la sphère (S). (0.5)",
+          "2) Soit I le milieu du segment [AB]. a) Déterminer l'intersection du plan (OAB) avec la sphère (S). (0.25)",
+          "2) b) Vérifier que OI→ · AB→ = 0 puis montrer que d(O, (AB)) = √2. (0.5)",
+          "3) On considère un point M(0, m, 0) de l'espace, où m ∈ ℝ. a) Vérifier que AB→ ∧ AM→ = 2m i→ + 4 j→ + 2m k→. (0.5)",
+          "3) b) Déduire que mx + 2y + mz - 2m = 0 est une équation cartésienne du plan (ABM). (0.25)",
+          "3) c) Montrer que d(O, (ABM)) = 2|m| / √(4 + 2m²). (0.25)",
+          "4) Le plan (ABM) coupe la sphère (S) suivant un cercle (Γₘ) de rayon r. Montrer que r = √(2 + 4/(2 + m²)) et déduire que √2 < r ≤ 2, pour tout m ∈ ℝ. (0.5)",
+        ],
+        correction: [
+          {
+            heading: "1) Équation de la sphère et appartenance de A et B",
+            points: [
+              "Une sphère de centre Ω(a, b, c) et de rayon R a pour équation (x - a)² + (y - b)² + (z - c)² = R². Ici Ω = O(0, 0, 0) et R = 2, donc (S) : x² + y² + z² = 4, soit x² + y² + z² - 4 = 0.",
+              "Pour A(0, 0, 2) : 0² + 0² + 2² - 4 = 0, donc A ∈ (S).",
+              "Pour B(2, 0, 0) : 2² + 0² + 0² - 4 = 0, donc B ∈ (S).",
+            ],
+          },
+          {
+            heading: "2) Intersection avec le plan (OAB) et distance à la droite (AB)",
+            points: [
+              "O, A et B ont tous une ordonnée nulle, donc le plan (OAB) est le plan d'équation y = 0. Il passe par le centre O de la sphère.",
+              "Un plan qui passe par le centre d'une sphère la coupe suivant un cercle de même rayon : (OAB) ∩ (S) est donc le cercle de centre O et de rayon 2, contenu dans le plan (OAB).",
+              "I est le milieu de [AB] : I(1, 0, 1). On a OI→(1, 0, 1) et AB→(2, 0, -2), donc OI→ · AB→ = 2 + 0 - 2 = 0.",
+              "Comme I ∈ (AB) et (OI) ⊥ (AB), I est le projeté orthogonal de O sur (AB). Donc d(O, (AB)) = OI = √(1 + 0 + 1) = √2.",
+            ],
+          },
+          {
+            heading: "3) Le plan (ABM) et sa distance à O",
+            points: [
+              "AB→(2, 0, -2) et AM→(0, m, -2). Le produit vectoriel vaut AB→ ∧ AM→ = (0×(-2) - (-2)×m) i→ - (2×(-2) - (-2)×0) j→ + (2m - 0×0) k→ = 2m i→ + 4 j→ + 2m k→.",
+              "Ce vecteur n'est jamais nul (sa composante sur j→ vaut 4) : A, B et M ne sont donc pas alignés. Le vecteur n→(m, 2, m) = (1/2)(AB→ ∧ AM→) est normal au plan (ABM), d'équation mx + 2y + mz + d = 0.",
+              "Comme A(0, 0, 2) ∈ (ABM) : 2m + d = 0, donc d = -2m. D'où (ABM) : mx + 2y + mz - 2m = 0.",
+              "La distance de O au plan est d(O, (ABM)) = |0 + 0 + 0 - 2m| / √(m² + 4 + m²) = 2|m| / √(4 + 2m²).",
+            ],
+          },
+          {
+            heading: "4) Rayon du cercle (Γₘ) et encadrement",
+            points: [
+              "Le plan (ABM) coupe la sphère suivant un cercle de rayon r = √(R² - d²), où d = d(O, (ABM)). Avec R = 2 : r² = 4 - 4m²/(4 + 2m²).",
+              "On simplifie : r² = (16 + 4m²)/(4 + 2m²) = (8 + 2m²)/(2 + m²) = 2 + 4/(2 + m²). Donc r = √(2 + 4/(2 + m²)).",
+              "Comme 2 + m² ≥ 2, on a 0 < 4/(2 + m²) ≤ 2, donc 2 < r² ≤ 4. D'où √2 < r ≤ 2 pour tout m ∈ ℝ.",
+            ],
+          },
+        ],
+      },
+      {
+        kind: "question",
+        label: "التمرين الثاني",
+        prompt:
+          "Dans le plan complexe rapporté à un repère orthonormé direct (O, u→, v→), on considère les points A, B, C, D et Ω d'affixes respectives a = 1 + 2i, b = ā, c = 3(3 + i)/2, d = 3(1 + i)/2 et ω = 5/2.",
+        module: "الأعداد العقدية",
+        concept: "الأعداد العقدية والتحويلات",
+        points: "3.5 نقط",
+        items: [
+          "1) a) Vérifier que a + b = 2 et déduire que l'affixe du point P, milieu du segment [AB], est p = 1. (0.5)",
+          "1) b) Montrer que a et b sont les solutions de l'équation z² - 2z + 5 = 0 dans l'ensemble ℂ. (0.5)",
+          "2) a) Vérifier que |ω - a| = |ω - b| = |ω - c|. (0.5)",
+          "2) b) Déduire que Ω est le centre du cercle circonscrit au triangle ABC. (0.25)",
+          "3) a) Vérifier que (d - c)/(a - b) = (3/4)i. (0.25)",
+          "3) b) Montrer que d - b = (c - a)e^(iπ/2) puis déduire que les droites (DB) et (AC) sont perpendiculaires. (0.5)",
+          "4) Soit h l'homothétie de centre C et de rapport 2/3, qui transforme chaque point M du plan d'affixe z en un point M' d'affixe z'. On pose h(P) = G. a) Vérifier que z' = (2/3)z + 3/2 + (1/2)i. (0.25)",
+          "4) b) Montrer que l'affixe du point G est g = 13/6 + (1/2)i. (0.25)",
+          "5) Montrer que les points Ω, G et D sont alignés. (0.5)",
+        ],
+        correction: [
+          {
+            heading: "1) Le milieu P et l'équation z² - 2z + 5 = 0",
+            points: [
+              "b = ā = 1 - 2i, donc a + b = (1 + 2i) + (1 - 2i) = 2.",
+              "L'affixe du milieu P de [AB] est p = (a + b)/2 = 1.",
+              "ab = a·ā = |a|² = 1² + 2² = 5. Donc a et b, de somme 2 et de produit 5, sont les deux solutions de z² - (a + b)z + ab = 0, c'est-à-dire z² - 2z + 5 = 0.",
+            ],
+          },
+          {
+            heading: "2) Le cercle circonscrit au triangle ABC",
+            points: [
+              "|ω - a| = |5/2 - (1 + 2i)| = |3/2 - 2i| = √(9/4 + 4) = 5/2. De même, |ω - b| = |3/2 + 2i| = 5/2.",
+              "ω - c = 5/2 - 3(3 + i)/2 = -2 - (3/2)i, donc |ω - c| = √(4 + 9/4) = 5/2.",
+              "Ainsi |ω - a| = |ω - b| = |ω - c| = 5/2, c'est-à-dire ΩA = ΩB = ΩC. Donc Ω est le centre du cercle circonscrit au triangle ABC.",
+            ],
+          },
+          {
+            heading: "3) Perpendicularité des droites (DB) et (AC)",
+            points: [
+              "d - c = 3(1 + i)/2 - 3(3 + i)/2 = -3 et a - b = 4i, donc (d - c)/(a - b) = -3/(4i) = 3i/4.",
+              "d - b = 3(1 + i)/2 - (1 - 2i) = 1/2 + (7/2)i et c - a = 3(3 + i)/2 - (1 + 2i) = 7/2 - (1/2)i.",
+              "Or (c - a)e^(iπ/2) = i(7/2 - (1/2)i) = 1/2 + (7/2)i = d - b. Donc (d - b)/(c - a) = i, ce qui donne (AC→, BD→) ≡ π/2 [2π].",
+              "Par conséquent, les droites (DB) et (AC) sont perpendiculaires.",
+            ],
+          },
+          {
+            heading: "4) L'homothétie h et l'alignement de Ω, G et D",
+            points: [
+              "h est l'homothétie de centre C et de rapport 2/3 : z' - c = (2/3)(z - c), donc z' = (2/3)z + (1/3)c. Comme (1/3)c = (3 + i)/2, on obtient z' = (2/3)z + 3/2 + (1/2)i.",
+              "G = h(P) et p = 1, donc g = (2/3)×1 + 3/2 + (1/2)i = 13/6 + (1/2)i.",
+              "g - ω = 13/6 - 5/2 + (1/2)i = -1/3 + (1/2)i et d - ω = 3/2 - 5/2 + (3/2)i = -1 + (3/2)i = 3(g - ω).",
+              "Donc (d - ω)/(g - ω) = 3 ∈ ℝ, ce qui signifie que les points Ω, G et D sont alignés.",
+            ],
+          },
+        ],
+      },
+      {
+        kind: "question",
+        label: "التمرين الثالث",
+        prompt:
+          "Une urne contient six boules indiscernables au toucher : quatre boules blanches numérotées 0 ; 1 ; 1 ; 1 et deux boules noires numérotées 0 ; 1. On tire au hasard et simultanément deux boules de l'urne. On considère les événements : A « Les deux boules tirées portent le numéro 1 » ; B « Les deux boules tirées sont de même couleur ».",
+        module: "الاحتمالات",
+        concept: "الاحتمالات والمتغيرات العشوائية",
+        points: "2.5 نقط",
+        items: [
+          "1) a) Montrer que p(A) = 2/5. (0.5)",
+          "1) b) Montrer que p(B) = 7/15. (0.5)",
+          "1) c) Les événements A et B sont-ils indépendants ? Justifier. (0.5)",
+          "2) On répète l'expérience précédente trois fois successives. On considère la variable aléatoire X indiquant le nombre de fois que l'on réalise l'événement A. a) Recopier et compléter le tableau de la loi de probabilité de X (p(X = 0) = 27/125 est donné). (0.75)",
+          "2) b) Calculer l'espérance E(X) de la variable aléatoire X. (0.25)",
+        ],
+        correction: [
+          {
+            heading: "1) Probabilités des événements A et B",
+            points: [
+              "Le tirage simultané de 2 boules parmi 6 donne card Ω = C(6,2) = 15 possibilités équiprobables.",
+              "Les boules portant le numéro 1 sont au nombre de 4 (3 blanches et 1 noire) : card A = C(4,2) = 6, donc p(A) = 6/15 = 2/5.",
+              "Pour B (même couleur) : deux blanches C(4,2) = 6 ou deux noires C(2,2) = 1, donc p(B) = (6 + 1)/15 = 7/15.",
+              "A ∩ B correspond à deux boules blanches portant le 1 (une seule noire porte le 1) : C(3,2) = 3, donc p(A ∩ B) = 3/15 = 1/5. Or p(A) × p(B) = (2/5) × (7/15) = 14/75 ≠ 1/5. Donc A et B ne sont pas indépendants.",
+            ],
+          },
+          {
+            heading: "2) Loi de probabilité de X et espérance",
+            points: [
+              "On répète 3 fois la même épreuve de façon indépendante, avec p(A) = 2/5 : X suit la loi binomiale de paramètres n = 3 et p = 2/5.",
+              "p(X = k) = C(3,k) × (2/5)^k × (3/5)^(3-k). On obtient p(X = 1) = 3 × (2/5) × (9/25) = 54/125, p(X = 2) = 3 × (4/25) × (3/5) = 36/125 et p(X = 3) = 8/125.",
+              "Le tableau complété est donc : X = 0 → 27/125 ; X = 1 → 54/125 ; X = 2 → 36/125 ; X = 3 → 8/125. (La somme des probabilités vaut bien 1.)",
+              "E(X) = 0×(27/125) + 1×(54/125) + 2×(36/125) + 3×(8/125) = 150/125 = 6/5. On retrouve E(X) = np = 3 × (2/5) = 6/5.",
+            ],
+          },
+        ],
+      },
+      {
+        kind: "question",
+        label: "المسألة",
+        prompt:
+          "Le graphique représente les courbes (C_g) et (C_h) des fonctions g : x ↦ x² et h : x ↦ 2 ln x - (ln x)² sur l'intervalle ]0, +∞[ dans un même repère orthonormé. On étudie ensuite la fonction f définie sur ]0, +∞[ par f(x) = x - (ln x)²/x, puis la suite (uₙ) définie par u₀ = e et uₙ₊₁ = f(uₙ).",
+        module: "دراسة الدوال",
+        concept: "الدوال اللوغاريتمية والتكامل والمتتاليات",
+        points: "11 نقط",
+        items: [
+          "Partie I — 1) a) Justifier graphiquement que pour tout x de ]0, +∞[ : g(x) - h(x) > 0. (0.25)",
+          "Partie I — 1) b) Déduire que pour tout x de ]0, +∞[ : (2 ln x - (ln x)²)/x² < 1. (0.5)",
+          "Partie I — 2) a) Vérifier que la fonction H : x ↦ x ln x - x est une primitive de la fonction x ↦ ln x sur ]0, +∞[, puis déduire que ∫₁^(e²) ln(x) dx = 1 + e². (0.5)",
+          "Partie I — 2) b) En utilisant une intégration par parties, montrer que ∫₁^(e²) (ln x)² dx = 2e² - 2. (0.5)",
+          "Partie I — 2) c) Résoudre sur ]0, +∞[ l'équation h(x) = 0 et déduire les deux points d'intersection de la courbe (C_h) avec l'axe des abscisses. (0.5)",
+          "Partie I — 2) d) Déduire, en unité d'aire, l'aire de la partie du plan délimitée par la courbe (C_h), l'axe des abscisses et les droites d'équations x = 1 et x = e². (0.5)",
+          "Partie II — 1) a) Vérifier que lim (x→0⁺) f(x) = -∞ et donner une interprétation géométrique de ce résultat. (0.5)",
+          "Partie II — 1) b) Montrer que lim (x→+∞) (ln x)²/x = 0 (on peut poser t = √x), puis calculer lim (x→+∞) f(x). (0.5)",
+          "Partie II — 1) c) Déduire que la droite d'équation y = x est une asymptote oblique de (C_f) au voisinage de +∞. (0.5)",
+          "Partie II — 2) a) Montrer que pour tout x de ]0, +∞[, f'(x) = 1 - (2 ln x - (ln x)²)/x². (0.75)",
+          "Partie II — 2) b) Montrer que la fonction f est strictement croissante sur ]0, +∞[ (on peut utiliser la question Partie I-1-b). (0.5)",
+          "Partie II — 3) a) Montrer que l'équation f(x) = 0 admet une solution unique α dans ]0, +∞[. (0.5)",
+          "Partie II — 3) b) Vérifier que e⁻¹ < α < 1 et montrer que ln α = -α. (0.75)",
+          "Partie II — 3) c) Montrer que f(x) ≤ x, pour tout x ∈ ]0, +∞[. (0.25)",
+          "Partie II — 3) d) Montrer que y = x est l'équation de la tangente (T) à la courbe (C_f) au point d'abscisse 1. (0.5)",
+          "Partie II — 4) Soit φ la restriction de f sur l'intervalle ]0, 1]. a) Montrer que φ admet une fonction réciproque φ⁻¹ définie sur un intervalle J que l'on déterminera (il n'est pas demandé de déterminer l'expression de φ⁻¹(x)). (0.5)",
+          "Partie II — 4) b) Montrer que φ⁻¹ est dérivable en 0 et que (φ⁻¹)'(0) = α/(2 + 2α). (0.5)",
+          "Partie II — 4) c) Recopier la courbe de φ et construire la courbe de φ⁻¹ dans le repère (O, i→, j→). (0.75)",
+          "Partie III — 1) Montrer par récurrence que 1 < uₙ, pour tout n de ℕ. (0.5)",
+          "Partie III — 2) a) Montrer que la suite (uₙ) est décroissante (on peut utiliser la question Partie II-3-c). (0.5)",
+          "Partie III — 2) b) En déduire que la suite (uₙ) est convergente. (0.25)",
+          "Partie III — 2) c) Déterminer la limite de la suite (uₙ). (0.5)",
+        ],
+        correction: [
+          {
+            heading: "Partie I",
+            points: [
+              "1) a) Graphiquement, la courbe (C_g) est strictement au-dessus de (C_h) sur ]0, +∞[, donc g(x) > h(x), c'est-à-dire g(x) - h(x) > 0 pour tout x de ]0, +∞[.",
+              "1) b) De h(x) < g(x) on tire 2 ln x - (ln x)² < x². En divisant par x² > 0 : (2 ln x - (ln x)²)/x² < 1 pour tout x de ]0, +∞[.",
+              "2) a) H'(x) = ln x + x×(1/x) - 1 = ln x, donc H est bien une primitive de x ↦ ln x sur ]0, +∞[. Alors ∫₁^(e²) ln x dx = [x ln x - x]₁^(e²) = (2e² - e²) - (0 - 1) = 1 + e².",
+              "2) b) Intégration par parties avec u(x) = (ln x)² et v'(x) = 1 : u'(x) = (2 ln x)/x et v(x) = x. Donc ∫₁^(e²) (ln x)² dx = [x(ln x)²]₁^(e²) - 2∫₁^(e²) ln x dx = 4e² - 2(1 + e²) = 2e² - 2.",
+              "2) c) h(x) = 0 ⇔ ln x(2 - ln x) = 0 ⇔ ln x = 0 ou ln x = 2 ⇔ x = 1 ou x = e². La courbe (C_h) coupe donc l'axe des abscisses aux points (1, 0) et (e², 0).",
+              "2) d) Sur [1, e²], on a 0 ≤ ln x ≤ 2, donc h(x) = ln x(2 - ln x) ≥ 0. L'aire vaut A = ∫₁^(e²) h(x) dx = 2∫₁^(e²) ln x dx - ∫₁^(e²) (ln x)² dx = 2(1 + e²) - (2e² - 2) = 4 u.a.",
+            ],
+          },
+          {
+            heading: "Partie II",
+            points: [
+              "1) a) lim (x→0⁺) (ln x)² = +∞ et lim (x→0⁺) 1/x = +∞, donc lim (x→0⁺) (ln x)²/x = +∞. Ainsi lim (x→0⁺) f(x) = 0 - ∞ = -∞. Interprétation : la droite d'équation x = 0 (l'axe des ordonnées) est une asymptote verticale à (C_f).",
+              "1) b) On pose t = √x : x = t², ln x = 2 ln t, et t → +∞ quand x → +∞. Alors (ln x)²/x = 4(ln t)²/t² = 4((ln t)/t)² → 0. Donc lim (x→+∞) f(x) = +∞ - 0 = +∞.",
+              "1) c) f(x) - x = -(ln x)²/x → 0 quand x → +∞. Donc la droite d'équation y = x est une asymptote oblique à (C_f) au voisinage de +∞.",
+              "2) a) ((ln x)²/x)' = (2 ln x × (1/x) × x - (ln x)² × 1)/x² = (2 ln x - (ln x)²)/x². Donc f'(x) = 1 - (2 ln x - (ln x)²)/x².",
+              "2) b) D'après la Partie I-1-b, (2 ln x - (ln x)²)/x² < 1, donc f'(x) > 0 pour tout x de ]0, +∞[. La fonction f est donc strictement croissante sur ]0, +∞[.",
+              "3) a) f est continue et strictement croissante sur ]0, +∞[ : c'est une bijection de ]0, +∞[ sur f(]0, +∞[) = ]lim (x→0⁺) f, lim (x→+∞) f[ = ℝ. Comme 0 ∈ ℝ, l'équation f(x) = 0 admet une solution unique α dans ]0, +∞[.",
+              "3) b) f(e⁻¹) = e⁻¹ - (-1)²/e⁻¹ = 1/e - e < 0 et f(1) = 1 - 0 = 1 > 0. Comme f est strictement croissante et f(e⁻¹) < f(α) = 0 < f(1), on a e⁻¹ < α < 1. De plus f(α) = 0 donne (ln α)² = α², soit |ln α| = α ; or α < 1 donc ln α < 0, d'où -ln α = α, c'est-à-dire ln α = -α.",
+              "3) c) f(x) - x = -(ln x)²/x ≤ 0 car (ln x)² ≥ 0 et x > 0. Donc f(x) ≤ x pour tout x de ]0, +∞[.",
+              "3) d) f(1) = 1 et f'(1) = 1 - (0 - 0)/1 = 1. La tangente en 1 est (T) : y = f'(1)(x - 1) + f(1) = (x - 1) + 1, soit (T) : y = x.",
+              "4) a) φ est continue et strictement croissante sur ]0, 1] : elle admet une fonction réciproque φ⁻¹ définie sur J = φ(]0, 1]) = ]lim (x→0⁺) f, f(1)] = ]-∞, 1].",
+              "4) b) φ(α) = 0 avec α ∈ ]0, 1[. φ'(α) = 1 - (2 ln α - (ln α)²)/α² = 1 - (-2α - α²)/α² = 1 + 2/α + 1 = (2 + 2α)/α ≠ 0 (car ln α = -α). Donc φ⁻¹ est dérivable en 0 et (φ⁻¹)'(0) = 1/φ'(α) = α/(2 + 2α).",
+              "4) c) La courbe de φ⁻¹ est la symétrique de celle de φ par rapport à la droite d'équation y = x : on la construit en symétrisant point par point (en particulier (1, 1) reste fixe et (α, 0) devient (0, α)).",
+            ],
+          },
+          {
+            heading: "Partie III",
+            points: [
+              "1) Par récurrence : u₀ = e > 1. Supposons uₙ > 1 ; comme f est strictement croissante, f(uₙ) > f(1) = 1, soit uₙ₊₁ > 1. Donc 1 < uₙ pour tout n ∈ ℕ.",
+              "2) a) D'après la Partie II-3-c, uₙ₊₁ - uₙ = f(uₙ) - uₙ ≤ 0. La suite (uₙ) est donc décroissante.",
+              "2) b) La suite (uₙ) est décroissante et minorée par 1 : elle est donc convergente.",
+              "2) c) f est continue sur I = [1, +∞[, f(I) = [1, +∞[ = I et u₀ ∈ I : la limite l ∈ I vérifie f(l) = l. Or f(l) = l ⇔ (ln l)²/l = 0 ⇔ ln l = 0 ⇔ l = 1. Donc lim uₙ = 1.",
             ],
           },
         ],

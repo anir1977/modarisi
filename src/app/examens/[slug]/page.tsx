@@ -199,9 +199,11 @@ export default async function ExamPage({ params }: { params: Promise<Params> }) 
                   دروس الفلسفة ←
                 </Link>
               )}
-              <Link href="/calculateur/lettres-sciences-humaines" className="p-4 rounded-2xl border border-slate-200 bg-slate-50 hover:border-emerald-400 font-bold">
-                حاسبة معدل الآداب والعلوم الإنسانية ←
-              </Link>
+              {(exam.trackId === "sciences-humaines" || exam.trackId === "lettres") && (
+                <Link href="/calculateur/lettres-sciences-humaines" className="p-4 rounded-2xl border border-slate-200 bg-slate-50 hover:border-emerald-400 font-bold">
+                  حاسبة معدل الآداب والعلوم الإنسانية ←
+                </Link>
+              )}
               <Link href="/calculateur/bac-libre" className="p-4 rounded-2xl border border-slate-200 bg-slate-50 hover:border-emerald-400 font-bold">
                 حاسبة الباك الحر ←
               </Link>
